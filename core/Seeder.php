@@ -29,8 +29,9 @@ class Seeder
             'sms_otp_pattern' => '',
             'admin_alert_mobiles' => DEFAULT_ADMIN_MOBILE,
             'enamad_code' => '',
-            'store_phone' => '۰۲۱-۸۸۰۰۱۲۳۴',
-            'store_address' => 'تهران، جردن، بلوار ناهید شرقی، استودیو لیدیلند۸۶۶',
+            'store_manager' => 'خانم اسکندرلو',
+            'store_phone' => '۰۹۰۵۹۶۲۸۷۸۴',
+            'store_address' => 'ساری و ارسال به سراسر ایران',
             'instagram_handle' => '@leydiland_866',
             'instagram_url' => 'https://www.instagram.com/leydiland_866/',
             'bale_url' => 'https://ble.ir/leydiland866',
@@ -46,7 +47,7 @@ class Seeder
             $db->insert('users', [
                 'username' => DEFAULT_ADMIN_USERNAME,
                 'mobile' => DEFAULT_ADMIN_MOBILE,
-                'full_name' => 'مدیر فروشگاه لیدیلند۸۶۶',
+                'full_name' => 'مدیر فروشگاه لیدی‌لند',
                 'email' => 'admin@leydiland.ir',
                 'role' => 'admin',
                 'password_hash' => password_hash(DEFAULT_ADMIN_PASSWORD, PASSWORD_DEFAULT),
@@ -109,6 +110,10 @@ class Seeder
                 ['knitwear-sport', 'بافت اسپورت', 'Sport Knitwear'],
                 ['knitwear-minimal', 'پلیور بافت مینیمال', 'Minimal Pullover'],
             ]],
+            ['shomiz', 'شومیز', 'Shomiz & Blouse', [
+                ['shomiz-daily', 'شومیز روزمره', 'Daily Shomiz'],
+                ['shomiz-linen', 'شومیز لینن و نخی', 'Linen & Cotton Shomiz'],
+            ]],
         ];
 
         $catSlugToId = [];
@@ -119,7 +124,7 @@ class Seeder
                 'name_fa' => $nameFa,
                 'name_en' => $nameEn,
                 'slug' => $slug,
-                'description' => "کلکسیون {$nameFa} اسپورت لیدیلند۸۶۶ ({$nameEn})",
+                'description' => "کلکسیون {$nameFa} لیدی‌لند ({$nameEn})",
                 'sort_order' => $order++,
                 'is_active' => 1,
             ]);
@@ -131,7 +136,7 @@ class Seeder
                     'name_fa' => $subFa,
                     'name_en' => $subEn,
                     'slug' => $subSlug,
-                    'description' => "{$subFa} — {$nameFa} لیدیلند۸۶۶",
+                    'description' => "{$subFa} — {$nameFa} لیدی‌لند",
                     'sort_order' => $subOrder++,
                     'is_active' => 1,
                 ]);
@@ -189,7 +194,7 @@ class Seeder
             // Sets (5)
             ['sets-gym', 'ست باشگاهی کراپ و لگ فاق بلند مونو', 'Mono Sculpt Crop & Legging Set', 1980000, 1790000, 'مشکی', 'پلی‌آمید سیم‌لس ۲۷۰ گرم', ['S'=>5,'M'=>8,'L'=>6,'XL'=>3], 1, 1, 'sets'],
             ['sets-gym', 'ست ۲ تیکه تاپ و لگ کبریتی', 'Ribbed 2-Piece Studio Set', 2050000, null, 'سفید و مشکی', 'کبریتی کشسان ضد دید', ['S'=>4,'M'=>6,'L'=>4,'XL'=>2], 1, 1, 'sets'],
-            ['sets-hoodie', 'ست هودی اورسایز و جاگر لیدیلند۸۶۶', 'LeydiLand866 Oversize Hoodie & Jogger Set', 2680000, 2450000, 'مشکی ذغالی', 'دورس ۳ نخ پنبه سنگین', ['S'=>4,'M'=>7,'L'=>5,'XL'=>3], 1, 1, 'sets'],
+            ['sets-hoodie', 'ست هودی اورسایز و جاگر لیدی‌لند', 'LeydiLand_866 Oversize Hoodie & Jogger Set', 2680000, 2450000, 'مشکی ذغالی', 'دورس ۳ نخ پنبه سنگین', ['S'=>4,'M'=>7,'L'=>5,'XL'=>3], 1, 1, 'sets'],
             ['sets-hoodie', 'ست سویشرت زیپ‌دار و شلوار بگ', 'Zip Jacket & Wide Pant Set', 2790000, null, 'طوسی سنگی', 'دورس لاکرادار اعلا', ['S'=>3,'M'=>4,'L'=>4,'XL'=>2], 0, 0, 'sets'],
             ['sets-gym', 'ست سه‌تیکه آستین بلند، کراپ و شورتک', '3-Piece Pro Active Set', 2390000, null, 'مشکی', 'میکروفایبر ورزشی', ['S'=>1,'M'=>1,'L'=>1,'XL'=>0], 0, 0, 'sets'],
 
@@ -210,6 +215,9 @@ class Seeder
             ['knitwear-minimal', 'پلیور بافت ظریف یقه گرد وایت', 'Minimal Fine Knit Pullover', 1480000, null, 'سفید شیری', 'پنبه بافت ظریف', ['S'=>4,'M'=>5,'L'=>4,'XL'=>2], 0, 0, 'knitwear'],
             ['knitwear-sport', 'بافت اورسایز راهبردی دو رنگ', 'Monochrome Oversize Knit', 1620000, null, 'مشکی و طوسی', 'کاموا پنبه ضد پرز', ['S'=>3,'M'=>4,'L'=>4,'XL'=>2], 1, 0, 'knitwear'],
             ['knitwear-minimal', 'بافت کراپ اسپورت استودیو', 'Studio Cropped Knit Top', 1290000, null, 'ذغالی', 'نخ بافت کشسان', ['S'=>2,'M'=>1,'L'=>0,'XL'=>0], 0, 0, 'knitwear'],
+            // Shomiz (2)
+            ['shomiz-linen', 'شومیز نخی مینیمال استودیو', 'Minimal Cotton Shomiz', 1180000, null, 'سفید خالص', 'نخ و لینن سبک تنفس‌پذیر', ['S'=>5,'M'=>7,'L'=>5,'XL'=>3], 1, 1, 'tshirt'],
+            ['shomiz-daily', 'شومیز آستین‌دار روزمره کژوال', 'Daily Casual Button Shomiz', 1250000, 1090000, 'شیری', 'پوپلین پنبه‌ای لطیف', ['S'=>4,'M'=>6,'L'=>4,'XL'=>2], 1, 0, 'tshirt'],
         ];
 
         $photoSets = [
@@ -361,7 +369,7 @@ class Seeder
                 'color_fa' => implode('، ', $colorsArr),
                 'colors_json' => json_encode($colorsArr, JSON_UNESCAPED_UNICODE),
                 'fabric' => $fabric,
-                'description' => "{$titleFa} ({$titleEn}) از کلکسیون اختصاصی پوشاک اسپورت لیدیلند۸۶۶. دوخته شده با {$fabric} با تن‌خور مدرن و راحت، مناسب تمرین، استایل خیابانی و استفاده روزمره.",
+                'description' => "{$titleFa} ({$titleEn}) از کلکسیون اختصاصی پوشاک زنانه لیدی‌لند. دوخته شده با {$fabric} با تن‌خور مدرن و راحت، مناسب استایل مینیمال و استفاده روزمره.",
                 'main_image' => $mainImgRel,
                 'gallery_json' => json_encode([$gal2Rel, $gal3Rel], JSON_UNESCAPED_UNICODE),
                 'is_new' => $isNew,

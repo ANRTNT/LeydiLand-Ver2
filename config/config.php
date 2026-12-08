@@ -4,8 +4,8 @@
  * Compatible with ParsPack Shared/Cloud PHP Hosting (MySQL) and Local Development (JSON fallback).
  */
 
-define('APP_NAME_FA', 'لیدیلند۸۶۶');
-define('APP_NAME_EN', 'LeydiLand866');
+define('APP_NAME_FA', 'لیدی‌لند');
+define('APP_NAME_EN', 'LeydiLand_866');
 define('APP_TAGLINE', 'فروشگاه تخصصی پوشاک اسپورت و استایل مینیمال');
 define('BASE_PATH', dirname(__DIR__));
 define('STORAGE_PATH', BASE_PATH . '/storage');

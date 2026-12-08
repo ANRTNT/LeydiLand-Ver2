@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ورود مدیر | لیدیلند۸۶۶ LeydiLand866</title>
+  <title>ورود مدیر | لیدی‌لند LeydiLand_866</title>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body style="background:var(--surface)">
 <div class="auth-card" style="margin-top:80px">
   <div style="text-align:center;margin-bottom:24px">
-    <img src="/assets/images/logo.jpg" alt="لیدیلند۸۶۶" style="width:60px;height:60px;border-radius:50%;margin:0 auto 12px;border:1px solid var(--border)">
-    <div class="en-font muted" style="font-size:11px;letter-spacing:0.2em">LEYDILAND866 ADMIN</div>
+    <img src="/assets/images/logo.jpg" alt="لیدی‌لند" style="width:60px;height:60px;border-radius:50%;margin:0 auto 12px;border:1px solid var(--border)">
+    <div class="en-font muted" style="font-size:11px;letter-spacing:0.2em">LEYDILAND_866 ADMIN</div>
     <h1 style="font-size:21px;font-weight:800;margin:6px 0">ورود به پنل مدیریت فروشگاه</h1>
   </div>
 

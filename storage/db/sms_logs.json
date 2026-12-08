@@ -1,5 +1,5 @@
 {
-    "auto_inc": 5,
+    "auto_inc": 6,
     "rows": [
         {
             "recipient": "09121112233",
@@ -40,6 +40,16 @@
             "provider_response": "Sandbox mode active",
             "created_at": "2026-12-08 09:50:19",
             "id": 4
+        },
+        {
+            "recipient": "09121112233",
+            "purpose": "otp",
+            "message": "لیدی‌لند (LeydiLand_866)\nکد تایید ورود شما: 360130\nاعتبار کد: ۲ دقیقه",
+            "provider": "sandbox",
+            "status": "simulated",
+            "provider_response": "Sandbox mode active",
+            "created_at": "2026-12-08 18:45:21",
+            "id": 5
         }
     ]
 }

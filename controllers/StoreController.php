@@ -71,9 +71,9 @@ class StoreController
         $showcaseAll = array_slice($allProducts, 0, 10);
         $categoryTree = getCategoryTree($this->db, true);
 
-        $pageTitle = 'لیدیلند۸۶۶ | LeydiLand866 — فروشگاه تخصصی پوشاک اسپورت و استایل مینیمال';
-        $pageDesc = 'لیدیلند۸۶۶ (LeydiLand866): خرید آنلاین تیشرت، بلوز آستین بلند، دورس، شلوار، لگ، یقه اسکی، ست باشگاهی، هودی و سویشرت، کراپ و بافت با طراحی مینیمال و ارسال سریع.';
-        $pageKeywords = 'لیدیلند۸۶۶, لیدیلند, LeydiLand866, LeydiLand, پوشاک اسپورت, لباس ورزشی زنانه, لگ فاق بلند, هودی اورسایز, دورس, ست باشگاهی, کراپ ورزشی';
+        $pageTitle = 'لیدی‌لند | LeydiLand_866 — فروشگاه تخصصی پوشاک زنانه، مینیمال و کاربردی';
+        $pageDesc = 'لیدی‌لند (LeydiLand_866): مجموعه تخصصی پوشاک زنانه؛ خرید آنلاین تیشرت، شومیز، بلوز آستین بلند، دورس، شلوار، لگ، یقه اسکی، ست، هودی و سویشرت، کراپ و بافت با قیمت منطقی.';
+        $pageKeywords = 'لیدی‌لند, لیدی لند, LeydiLand_866, leydiland_866, پوشاک زنانه, شومیز, لباس ورزشی زنانه, لگ فاق بلند, هودی اورسایز, دورس';
 
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/home.php';
@@ -82,14 +82,15 @@ class StoreController
 
     public function about(): void
     {
-        $storePhone = $this->db->getSetting('store_phone', '۰۲۱-۸۸۰۰۱۲۳۴');
-        $storeAddress = $this->db->getSetting('store_address', 'تهران، استودیو لیدیلند۸۶۶');
+        $storeManager = $this->db->getSetting('store_manager', 'خانم اسکندرلو');
+        $storePhone = $this->db->getSetting('store_phone', '۰۹۰۵۹۶۲۸۷۸۴');
+        $storeAddress = $this->db->getSetting('store_address', 'ساری و ارسال به سراسر ایران');
         $instaHandle = $this->db->getSetting('instagram_handle', '@leydiland_866');
         $instaUrl = $this->db->getSetting('instagram_url', 'https://www.instagram.com/leydiland_866/');
         $baleUrl = $this->db->getSetting('bale_url', 'https://ble.ir/leydiland866');
 
-        $pageTitle = 'درباره ما و ارتباط با ما | لیدیلند۸۶۶ (LeydiLand866)';
-        $pageDesc = 'آشنایی با فروشگاه تخصصی پوشاک اسپورت مینیمال لیدیلند۸۶۶ (LeydiLand866)، کانال بله، اینستاگرام و راه‌های ارتباطی.';
+        $pageTitle = 'درباره ما و ارتباط با ما | لیدی‌لند (LeydiLand_866)';
+        $pageDesc = 'آشنایی با برند لیدی‌لند (LeydiLand_866)، اطلاعات تماس خانم اسکندرلو، کانال بله، اینستاگرام و شرایط ارسال سفارش‌ها.';
 
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/about.php';
@@ -203,14 +204,14 @@ class StoreController
         $categoryTree = getCategoryTree($this->db, true);
 
         if ($activeCategory) {
-            $pageTitle = $activeCategory['name_fa'] . ' (' . ($activeCategory['name_en'] ?? '') . ') | لیدیلند۸۶۶ LeydiLand866';
-            $pageDesc = $activeCategory['description'] ?: ('خرید انواع ' . $activeCategory['name_fa'] . ' اسپورت از فروشگاه لیدیلند۸۶۶ LeydiLand866');
+            $pageTitle = $activeCategory['name_fa'] . ' (' . ($activeCategory['name_en'] ?? '') . ') | لیدی‌لند LeydiLand_866';
+            $pageDesc = $activeCategory['description'] ?: ('خرید انواع ' . $activeCategory['name_fa'] . ' از فروشگاه لیدی‌لند LeydiLand_866');
         } elseif ($q !== '') {
-            $pageTitle = 'جستجو: ' . $q . ' | لیدیلند۸۶۶ LeydiLand866';
-            $pageDesc = 'نتایج جستجو برای ' . $q . ' در فروشگاه پوشاک اسپورت لیدیلند۸۶۶';
+            $pageTitle = 'جستجو: ' . $q . ' | لیدی‌لند LeydiLand_866';
+            $pageDesc = 'نتایج جستجو برای ' . $q . ' در فروشگاه لیدی‌لند';
         } else {
-            $pageTitle = 'فروشگاه محصولات اسپورت | لیدیلند۸۶۶ (LeydiLand866)';
-            $pageDesc = 'مشاهده و خرید بیش از ۴۰ مدل پوشاک اسپورت زنانه در فروشگاه لیدیلند۸۶۶ (LeydiLand866).';
+            $pageTitle = 'فروشگاه پوشاک زنانه | لیدی‌لند (LeydiLand_866)';
+            $pageDesc = 'مشاهده و خرید پوشاک روزمره، مینیمال و اسپورت زنانه در فروشگاه لیدی‌لند (LeydiLand_866).';
         }
 
         require BASE_PATH . '/views/layouts/header.php';
@@ -254,7 +255,7 @@ class StoreController
         $product = $this->db->findWhere('products', ['slug' => $slug]);
         if (!$product || (int)($product['is_active'] ?? 1) !== 1) {
             http_response_code(404);
-            $pageTitle = 'محصول یافت نشد | لیدیلند۸۶۶ LeydiLand866';
+            $pageTitle = 'محصول یافت نشد | لیدی‌لند LeydiLand_866';
             require BASE_PATH . '/views/layouts/header.php';
             echo '<section class="container section-pad text-center"><h1>محصول مورد نظر یافت نشد</h1><p class="muted mt-2">ممکن است این محصول حذف یا ناموجود شده باشد.</p><a href="' . url('/shop') . '" class="btn btn-dark mt-3">بازگشت به فروشگاه</a></section>';
             require BASE_PATH . '/views/layouts/footer.php';
@@ -280,7 +281,7 @@ class StoreController
             }
         }
 
-        $pageTitle = $product['title_fa'] . ' (' . ($product['title_en'] ?? '') . ') | لیدیلند۸۶۶ LeydiLand866';
+        $pageTitle = $product['title_fa'] . ' (' . ($product['title_en'] ?? '') . ') | لیدی‌لند LeydiLand_866';
         $pageDesc = mb_substr(strip_tags((string)$product['description']), 0, 155, 'UTF-8');
         $ogImage = BASE_URL . $product['main_image'];
         $schemaProduct = $product;
@@ -293,7 +294,7 @@ class StoreController
     public function cartPage(): void
     {
         $cartData = $this->buildCartSummary();
-        $pageTitle = 'سبد خرید | لیدیلند۸۶۶ (LeydiLand866)';
+        $pageTitle = 'سبد خرید | لیدی‌لند (LeydiLand_866)';
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/cart.php';
         require BASE_PATH . '/views/layouts/footer.php';
@@ -429,7 +430,7 @@ class StoreController
         }
         $shippingOptions = getShippingOptions($this->db);
         $user = currentUser();
-        $pageTitle = 'تکمیل خرید و ارسال | لیدیلند۸۶۶ (LeydiLand866)';
+        $pageTitle = 'تکمیل خرید و ارسال | لیدی‌لند (LeydiLand_866)';
 
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/checkout.php';
@@ -555,7 +556,7 @@ class StoreController
             if ($newStock === 0) {
                 $alertTitle = "اتمام موجودی: {$prod['title_fa']}";
                 $alertMsg = "موجودی کالای {$prod['sku']} ({$prod['title_fa']}) پس از سفارش {$orderCode} به صفر رسید و در سایت به صورت «ناموجود» نمایش داده می‌شود.";
-                $smsSent = $this->sms->sendAdminAlert('out_of_stock', "هشدار لیدیلند۸۶۶: موجودی {$prod['title_fa']} ({$prod['sku']}) تمام شد!");
+                $smsSent = $this->sms->sendAdminAlert('out_of_stock', "هشدار لیدی‌لند: موجودی {$prod['title_fa']} ({$prod['sku']}) تمام شد!");
                 $this->db->insert('notifications', [
                     'type' => 'out_of_stock',
                     'title' => $alertTitle,
@@ -567,7 +568,7 @@ class StoreController
             } elseif ($newStock <= $lowThreshold) {
                 $alertTitle = "کاهش موجودی: {$prod['title_fa']}";
                 $alertMsg = "موجودی کالای {$prod['sku']} به " . toPersianDigits($newStock) . " عدد کاهش یافت.";
-                $smsSent = $this->sms->sendAdminAlert('low_stock', "لیدیلند۸۶۶: موجودی {$prod['title_fa']} به {$newStock} عدد رسید.");
+                $smsSent = $this->sms->sendAdminAlert('low_stock', "لیدی‌لند: موجودی {$prod['title_fa']} به {$newStock} عدد رسید.");
                 $this->db->insert('notifications', [
                     'type' => 'low_stock',
                     'title' => $alertTitle,
@@ -581,7 +582,7 @@ class StoreController
 
         // New Order Notification (In-Panel + SMS)
         $orderAlertMsg = "سفارش جدید #{$orderCode} توسط {$customerName} ({$user['mobile']}) به مبلغ " . formatPrice($totalAmount) . " ({$selectedShipping['title']}) ثبت شد.";
-        $orderSmsSent = $this->sms->sendAdminAlert('new_order', "لیدیلند۸۶۶ | سفارش جدید {$orderCode} به مبلغ " . number_format($totalAmount) . " تومان ثبت شد.");
+        $orderSmsSent = $this->sms->sendAdminAlert('new_order', "لیدی‌لند | سفارش جدید {$orderCode} به مبلغ " . number_format($totalAmount) . " تومان ثبت شد.");
         $this->db->insert('notifications', [
             'type' => 'new_order',
             'title' => "سفارش جدید #{$orderCode} ثبت شد",
@@ -597,7 +598,7 @@ class StoreController
         // Clear cart
         unset($_SESSION['cart'], $_SESSION['checkout_note']);
 
-        setFlash('success', "سفارش شما با کد پیگیری {$orderCode} با موفقیت ثبت شد!");
+        setFlash('success', "سفارش شما با کد پیگیری {$orderCode} با موفقیت ثبت شد! سفارش‌ها پس از ثبت نهایی و واریزی ظرف ۲ تا ۴ روز کاری ارسال می‌شوند و بسته به شهر شما طی ۳ تا ۵ روز کاری تحویل خواهند شد.");
         redirect('/account?order=' . urlencode($orderCode));
     }
 
@@ -623,7 +624,7 @@ class StoreController
             }
         }
 
-        $pageTitle = 'حساب کاربری و پیگیری سفارش‌ها | لیدیلند۸۶۶ (LeydiLand866)';
+        $pageTitle = 'حساب کاربری و پیگیری سفارش‌ها | لیدی‌لند (LeydiLand_866)';
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/account.php';
         require BASE_PATH . '/views/layouts/footer.php';

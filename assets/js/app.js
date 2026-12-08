@@ -239,7 +239,7 @@
     newsletterForm.addEventListener('submit', (e) => {
       e.preventDefault();
       newsletterForm.reset();
-      window.showToast('ثبت شد. ممنون از همراهی تو با لیدیلند۸۶۶!');
+      window.showToast('ثبت شد. ممنون از همراهی تو با لیدی‌لند!');
     });
   }
 

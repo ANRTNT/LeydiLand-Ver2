@@ -46,7 +46,7 @@ foreach ($sizes as $sKey => $sQty) {
 
     <!-- Product Info -->
     <div>
-      <span class="pdp-eyebrow en-font" dir="ltr" translate="no"><?= e($product['title_en'] ?? 'LEYDILAND866 STUDIO') ?> • SKU: <?= e($product['sku']) ?></span>
+      <span class="pdp-eyebrow en-font" dir="ltr" translate="no"><?= e($product['title_en'] ?? 'LEYDILAND_866 STUDIO') ?> • SKU: <?= e($product['sku']) ?></span>
       <h1 class="pdp-title"><?= e($product['title_fa']) ?></h1>
 
       <div class="pdp-price">
@@ -138,7 +138,7 @@ foreach ($sizes as $sKey => $sQty) {
       <?php endif; ?>
 
       <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:14px">
-        ✓ کنترل لحظه‌ای موجودی رنگ و سایز &nbsp;|&nbsp; ارسال با پست پیشتاز، تیپاکس و پیک ساری
+        ✓ ارسال سفارش‌ها ۲ تا ۴ روز کاری پس از ثبت نهایی و واریزی • تحویل ۳ تا ۵ روز کاری بسته به شهر
       </p>
     </div>
   </div>
@@ -170,7 +170,7 @@ foreach ($sizes as $sKey => $sQty) {
       <div id="tabShipping" class="pdp-tab-panel" hidden>
         <h3 style="margin-top:0">شرایط ارسال و بازگشت</h3>
         <p style="color:var(--ink-secondary);line-height:2">
-          ارسال سراسری با پست پیشتاز (۳ تا ۵ روز کاری)، تیپاکس و پیک اختصاصی داخل شهر ساری با تعرفه ثابت و قابل پیگیری در حساب کاربری.
+          سفارش‌ها پس از واریزی و ثبت نهایی ظرف <strong>۲ تا ۴ روز کاری</strong> ارسال می‌شوند و پس از ارسال (بسته به شهر مقصد) طی <strong>۳ تا ۵ روز کاری</strong> با پست پیشتاز یا پیک اختصاصی ساری به دست شما خواهند رسید.
         </p>
       </div>
     </div>

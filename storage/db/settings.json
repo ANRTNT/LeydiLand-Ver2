@@ -43,11 +43,11 @@
         },
         {
             "setting_key": "store_phone",
-            "setting_value": "۰۲۱-۸۸۰۰۱۲۳۴"
+            "setting_value": "۰۹۰۵۹۶۲۸۷۸۴"
         },
         {
             "setting_key": "store_address",
-            "setting_value": "تهران، جردن، بلوار ناهید شرقی، استودیو لیدیلند۸۶۶"
+            "setting_value": "ساری و ارسال به سراسر ایران"
         },
         {
             "setting_key": "instagram_handle",
@@ -60,6 +60,10 @@
         {
             "setting_key": "bale_url",
             "setting_value": "https://ble.ir/leydiland866"
+        },
+        {
+            "setting_key": "store_manager",
+            "setting_value": "خانم اسکندرلو"
         }
     ]
 }

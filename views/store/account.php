@@ -51,7 +51,10 @@
     <!-- Orders & Wishlist -->
     <div style="display:grid;gap:24px;min-width:0">
       <div class="card-box" id="orders">
-        <h2 style="margin:0 0 16px;font-size:17px">سفارش‌های ثبت‌شده شما (<?= toPersianDigits(count($orders)) ?>)</h2>
+        <h2 style="margin:0 0 10px;font-size:17px">سفارش‌های ثبت‌شده شما (<?= toPersianDigits(count($orders)) ?>)</h2>
+        <div class="alert alert-info" style="font-size:12px;margin-bottom:14px">
+          زمان ارسال سفارش‌ها پس از واریزی و ثبت نهایی: <strong>۲ تا ۴ روز کاری</strong> (تحویل پستی بسته به شهر: ۳ تا ۵ روز کاری).
+        </div>
         <?php if (empty($orders)): ?>
           <p class="muted" style="margin:0">هنوز سفارشی ثبت نکرده‌اید. <a href="/shop" style="text-decoration:underline;color:var(--ink)">مشاهده محصولات ←</a></p>
         <?php else: ?>

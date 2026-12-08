@@ -1,6 +1,6 @@
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
   <div>
-    <h1 style="margin:0;font-size:22px;font-weight:800">داشبورد مدیریت لیدیلند۸۶۶</h1>
+    <h1 style="margin:0;font-size:22px;font-weight:800">داشبورد مدیریت لیدی لند</h1>
     <span class="muted" style="font-size:12px">نمای کلی فروش، حساب مشتریان، موجودی کالاها و هشدارهای پیامکی</span>
   </div>
   <a href="/admin/products/new" class="btn btn-dark btn-sm">+ افزودن محصول جدید</a>

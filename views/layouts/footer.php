@@ -1,8 +1,9 @@
 <?php
 $dbFooter = Database::getInstance();
 $enamadHtml = trim($dbFooter->getSetting('enamad_code', ''));
-$storePhone = $dbFooter->getSetting('store_phone', '۰۲۱-۸۸۰۰۱۲۳۴');
-$storeAddress = $dbFooter->getSetting('store_address', 'تهران، استودیو لیدیلند۸۶۶');
+$storeManager = $dbFooter->getSetting('store_manager', 'خانم اسکندرلو');
+$storePhone = $dbFooter->getSetting('store_phone', '۰۹۰۵۹۶۲۸۷۸۴');
+$storeAddress = $dbFooter->getSetting('store_address', 'ساری و ارسال به سراسر ایران');
 $instaHandle = $dbFooter->getSetting('instagram_handle', '@leydiland_866');
 $instaUrl = $dbFooter->getSetting('instagram_url', 'https://www.instagram.com/leydiland_866/');
 $baleUrl = $dbFooter->getSetting('bale_url', 'https://ble.ir/leydiland866');
@@ -40,13 +41,13 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
   <div class="container footer-grid">
     <div>
       <a href="/" class="brand-logo brand-logo--light" translate="no">
-        <img src="/assets/images/logo.jpg" alt="LeydiLand866" class="brand-logo-img" width="42" height="42" />
-        <span>leydiland866 <span class="brand-sub">لیدیلند۸۶۶</span></span>
+        <img src="/assets/images/logo.jpg" alt="leydiland_866" class="brand-logo-img" width="42" height="42" />
+        <span>leydiland_866 <span class="brand-sub">لیدی لند</span></span>
       </a>
-      <p class="footer-tagline">برای حرکت. برای زندگی. برای تو.</p>
+      <p class="footer-tagline">لیدی‌لند؛ سادگی در انتخاب، زیبایی در استایل.</p>
       <div style="font-size:12px;color:var(--ink-muted-on-dark);line-height:1.9;margin-bottom:12px">
-        پشتیبانی: <?= e($storePhone) ?><br>
-        نشانی: <?= e($storeAddress) ?>
+        مسئول فروشگاه: <?= e($storeManager) ?><br>
+        شماره تماس: <a href="tel:<?= e(preg_replace('/\D+/', '', toEnglishDigits($storePhone))) ?>" style="text-decoration:underline"><?= e($storePhone) ?></a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
         <a href="<?= e($instaUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-social" style="display:inline-flex;align-items:center;gap:8px">
@@ -62,7 +63,7 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
     </div>
 
     <div>
-      <h3 class="footer-heading">کشف لیدیلند۸۶۶</h3>
+      <h3 class="footer-heading">کشف لیدی لند</h3>
       <ul class="footer-links">
         <li><a href="/shop">همه محصولات</a></li>
         <li><a href="/shop?new=1">تازه‌های هفته</a></li>
@@ -83,7 +84,7 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
     </div>
 
     <div>
-      <h3 class="footer-heading">از دنیای لیدیلند۸۶۶ باخبر باش</h3>
+      <h3 class="footer-heading">از دنیای لیدی لند باخبر باش</h3>
       <p class="footer-newsletter-desc">خبرهای تازه، کالکشن‌ها و پیشنهادهای ویژه برای تو.</p>
       <form class="newsletter-form" id="newsletterForm">
         <label for="newsletterEmail" class="sr-only">ایمیل شما</label>
@@ -118,7 +119,7 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
       <span>/</span>
       <a href="/about">شرایط استفاده و بازگشت</a>
     </div>
-    <p class="copyright" dir="ltr" style="margin:0">© <?= date('Y') ?> LEYDILAND866 • لیدیلند۸۶۶</p>
+    <p class="copyright" dir="ltr" style="margin:0">© <?= date('Y') ?> LEYDILAND_866 • لیدی‌لند</p>
   </div>
 </footer>
 

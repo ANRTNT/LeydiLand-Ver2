@@ -1,7 +1,7 @@
 <div class="auth-split">
   <div class="auth-panel">
     <span class="pdp-eyebrow en-font" dir="ltr">WELCOME TO YOUR MOVEMENT</span>
-    <h1 class="page-title">به لیدیلند۸۶۶ خوش آمدی</h1>
+    <h1 class="page-title">به لیدی لند خوش آمدی</h1>
     <p class="page-desc">برای ورود یا ساخت حساب کاربری، شماره موبایل خود را وارد کن تا کد ۶ رقمی پیامک شود.</p>
 
     <div id="otpFeedback" class="alert" style="display:none" aria-live="polite"></div>
@@ -59,7 +59,7 @@
   </div>
 
   <div class="split-media">
-    <img src="/assets/images/story.jpg" alt="ورود به حساب لیدیلند۸۶۶" width="720" height="600" />
+    <img src="/assets/images/story.jpg" alt="ورود به حساب لیدی‌لند" width="720" height="600" />
   </div>
 </div>
 

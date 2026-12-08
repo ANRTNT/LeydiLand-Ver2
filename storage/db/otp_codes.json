@@ -1,5 +1,5 @@
 {
-    "auto_inc": 5,
+    "auto_inc": 6,
     "rows": [
         {
             "mobile": "09121112233",
@@ -36,6 +36,15 @@
             "used_at": "2026-12-08 09:50:19",
             "created_at": "2026-12-08 09:50:19",
             "id": 4
+        },
+        {
+            "mobile": "09121112233",
+            "code_hash": "$2y$10$zFtFxosBSvLMUcH5UB.7Y.0GGdHXl0p8oQzz9Jc9NHxzksEd0WpUO",
+            "attempts": 0,
+            "expires_at": "2026-12-08 18:47:21",
+            "used_at": "2026-12-08 18:45:21",
+            "created_at": "2026-12-08 18:45:21",
+            "id": 5
         }
     ]
 }

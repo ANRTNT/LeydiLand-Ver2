@@ -25,7 +25,7 @@ class SmsService
 
     public function sendOtp(string $mobile, string $code): array
     {
-        $message = "لیدیلند۸۶۶ (LeydiLand866)\nکد تایید ورود شما: {$code}\nاعتبار کد: ۲ دقیقه";
+        $message = "لیدی‌لند (LeydiLand_866)\nکد تایید ورود شما: {$code}\nاعتبار کد: ۲ دقیقه";
         $provider = $this->getProvider();
         $apiKey = trim($this->db->getSetting('sms_api_key', ''));
         $patternCode = trim($this->db->getSetting('sms_otp_pattern', ''));
@@ -132,7 +132,7 @@ class SmsService
 
     public function sendCustomerOrderSms(string $mobile, string $orderCode, int $totalAmount): void
     {
-        $msg = "لیدیلند۸۶۶ | سفارش {$orderCode} به مبلغ " . number_format($totalAmount) . " تومان ثبت شد. از خرید شما سپاسگزاریم.";
+        $msg = "لیدی‌لند | سفارش {$orderCode} به مبلغ " . number_format($totalAmount) . " تومان ثبت شد. ارسال ظرف ۲ تا ۴ روز کاری انجام می‌شود.";
         $provider = $this->getProvider();
         $apiKey = trim($this->db->getSetting('sms_api_key', ''));
         if ($provider === 'sandbox' || $apiKey === '') {

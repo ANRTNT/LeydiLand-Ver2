@@ -88,8 +88,13 @@ $defaultShipCost = $shippingOptions[$defaultShipKey]['cost'];
           <strong style="font-variant-numeric:tabular-nums;white-space:nowrap"><?= formatPrice((int)$opt['cost']) ?></strong>
         </label>
       <?php endforeach; ?>
-      <div id="sariCourierHint" class="muted" style="font-size:12px;margin:6px 0 20px;display:<?= $initSariOk ? 'none' : 'block' ?>">
+      <div id="sariCourierHint" class="muted" style="font-size:12px;margin:6px 0 16px;display:<?= $initSariOk ? 'none' : 'block' ?>">
         توجه: گزینه «ارسال داخل شهری (پیک)» فقط در صورت انتخاب استان <strong>مازندران</strong>، شهر <strong>ساری</strong> و کد پستی بین <strong>۴۸۱۱ تا ۴۸۱۹</strong> فعال و نمایش داده می‌شود.
+      </div>
+
+      <div class="alert alert-info" style="margin-bottom:20px;line-height:1.9">
+        <strong>زمان ارسال و تحویل سفارش‌ها:</strong><br>
+        پس از واریزی و ثبت سفارش نهایی، سفارش شما ظرف <strong>۲ تا ۴ روز کاری</strong> آماده‌سازی و ارسال می‌شود. پس از ارسال، مرسوله بسته به شهر مقصد طی <strong>۳ تا ۵ روز کاری</strong> به دست شما خواهد رسید.
       </div>
 
       <div class="field">
@@ -121,6 +126,10 @@ $defaultShipCost = $shippingOptions[$defaultShipKey]['cost'];
         <span>مبلغ قابل پرداخت</span>
         <span id="checkoutGrandTotal"><?= formatPrice($cartData['subtotal'] + $defaultShipCost) ?></span>
       </div>
+
+      <p class="muted" style="font-size:11.5px;margin:0 0 12px;line-height:1.7">
+        ارسال سفارش‌ها ۲ تا ۴ روز کاری پس از ثبت نهایی و واریزی انجام می‌شود.
+      </p>
 
       <button type="submit" class="btn btn-dark btn-full" <?= !$user ? 'disabled title="ابتدا شماره موبایل خود را در بالا تایید کنید"' : '' ?>>
         <?= $user ? 'ثبت نهایی سفارش ←' : 'ابتدا تایید پیامکی موبایل را انجام دهید' ?>

@@ -133,7 +133,7 @@ elseif ($uriPath === '/admin/login' && $method === 'GET') {
     $admin->settingsSave();
 } else {
     http_response_code(404);
-    $pageTitle = 'صفحه یافت نشد | لیدیلند۸۶۶ LeydiLand866';
+    $pageTitle = 'صفحه یافت نشد | لیدی‌لند LeydiLand_866';
     require BASE_PATH . '/views/layouts/header.php';
     echo '<section class="container section-pad text-center"><h1>۴۰۴ — صفحه مورد نظر پیدا نشد</h1><p class="muted mt-2">نشانی وارد شده وجود ندارد.</p><a href="/" class="btn btn-dark mt-3">بازگشت به صفحه اصلی</a></section>';
     require BASE_PATH . '/views/layouts/footer.php';

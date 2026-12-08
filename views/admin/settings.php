@@ -59,8 +59,12 @@
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">
     <div class="form-field">
-      <label class="form-label">تلفن پشتیبانی</label>
-      <input type="text" name="store_phone" class="form-control" value="<?= e($settings['store_phone'] ?? '') ?>">
+      <label class="form-label">مسئول فروشگاه</label>
+      <input type="text" name="store_manager" class="form-control" value="<?= e($settings['store_manager'] ?? 'خانم اسکندرلو') ?>">
+    </div>
+    <div class="form-field">
+      <label class="form-label">شماره تماس / پشتیبانی</label>
+      <input type="text" name="store_phone" class="form-control" value="<?= e($settings['store_phone'] ?? '۰۹۰۵۹۶۲۸۷۸۴') ?>">
     </div>
     <div class="form-field">
       <label class="form-label">نشانی فروشگاه</label>
@@ -74,7 +78,7 @@
       <label class="form-label">لینک صفحه اینستاگرام</label>
       <input type="url" name="instagram_url" class="form-control" dir="ltr" value="<?= e($settings['instagram_url'] ?? 'https://www.instagram.com/leydiland_866/') ?>">
     </div>
-    <div class="form-field" style="grid-column:1 / -1">
+    <div class="form-field">
       <label class="form-label">لینک چنل فروشگاه در بله (Bale)</label>
       <input type="url" name="bale_url" class="form-control" dir="ltr" value="<?= e($settings['bale_url'] ?? 'https://ble.ir/leydiland866') ?>">
     </div>
