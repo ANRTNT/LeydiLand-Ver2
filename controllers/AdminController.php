@@ -240,7 +240,7 @@ class AdminController
 
         $lowThreshold = (int)$this->db->getSetting('low_stock_threshold', (string)LOW_STOCK_DEFAULT);
         if ($stock === 0) {
-            $smsSent = $this->sms->sendAdminAlert('out_of_stock', "لیدیلند: موجودی {$titleFa} ({$sku}) صفر شد.");
+            $smsSent = $this->sms->sendAdminAlert('out_of_stock', "لیدیلند۸۶۶: موجودی {$titleFa} ({$sku}) صفر شد.");
             $this->db->insert('notifications', [
                 'type' => 'out_of_stock',
                 'title' => "ناموجود شدن کالا: {$titleFa}",
@@ -427,6 +427,8 @@ class AdminController
             'store_phone',
             'store_address',
             'instagram_handle',
+            'instagram_url',
+            'bale_url',
         ];
 
         foreach ($keys as $k) {

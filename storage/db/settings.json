@@ -47,11 +47,19 @@
         },
         {
             "setting_key": "store_address",
-            "setting_value": "تهران، جردن، بلوار ناهید شرقی، استودیو لیدیلند"
+            "setting_value": "تهران، جردن، بلوار ناهید شرقی، استودیو لیدیلند۸۶۶"
         },
         {
             "setting_key": "instagram_handle",
-            "setting_value": "@leydiland.sport"
+            "setting_value": "@leydiland_866"
+        },
+        {
+            "setting_key": "instagram_url",
+            "setting_value": "https://www.instagram.com/leydiland_866/"
+        },
+        {
+            "setting_key": "bale_url",
+            "setting_value": "https://ble.ir/leydiland866"
         }
     ]
 }

@@ -13,16 +13,16 @@ $editorialSpots = [
     <span class="hero-eyebrow en-font" dir="ltr">MOVE WITH YOUR OWN RHYTHM</span>
     <h1 class="hero-title">رها باش.<br>خودت باش.</h1>
     <p class="hero-sub">
-      طراحی ساده، عملکرد بی‌مرز. مجموعه تخصصی پوشاک ورزشی و روزمره زنانه لیدیلند با پارچه‌های تنفس‌پذیر و برش دقیق.
+      طراحی ساده، عملکرد بی‌مرز. مجموعه تخصصی پوشاک ورزشی و روزمره زنانه لیدیلند۸۶۶ با پارچه‌های تنفس‌پذیر و برش دقیق.
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
       <a href="/shop" class="btn btn-light">کالکشن جدید را کشف کن ←</a>
       <a href="/shop?new=1" class="btn btn-outline" style="border-color:rgba(255,255,255,0.45);color:#fff">تازه‌های هفته</a>
     </div>
-    <span class="hero-collection-tag en-font" dir="ltr">THE MOVE COLLECTION / LEYDILAND</span>
+    <span class="hero-collection-tag en-font" dir="ltr">THE MOVE COLLECTION / LEYDILAND866</span>
   </div>
   <div class="hero-media">
-    <img src="/assets/images/hero.jpg" alt="کالکشن موو لیدیلند LeydiLand" width="720" height="560" fetchpriority="high" />
+    <img src="/assets/images/hero.jpg" alt="کالکشن موو لیدیلند۸۶۶ LeydiLand866" width="720" height="560" fetchpriority="high" />
   </div>
 </section>
 
@@ -61,7 +61,7 @@ $editorialSpots = [
 <!-- New Arrivals -->
 <section class="section container" style="padding-top:16px">
   <div class="section-head">
-    <h2 class="section-title">تازه‌های لیدی‌لند</h2>
+    <h2 class="section-title">تازه‌های لیدیلند۸۶۶</h2>
     <a href="/shop?new=1" class="section-link">مشاهده همه ←</a>
   </div>
   <div class="product-grid">
@@ -77,19 +77,19 @@ $editorialSpots = [
     <span class="story-eyebrow en-font" dir="ltr">MORE THAN ACTIVEWEAR</span>
     <h2 class="story-title">قدرت، در سادگی‌ست.</h2>
     <p class="story-text">
-      ما به زیبایی بی‌تکلف باور داریم؛ به لباس‌هایی که با تو حرکت می‌کنند و جایی برای خودت بودن می‌سازند. لیدیلند، همراه هر روز و هر تمرین تو.
+      ما به زیبایی بی‌تکلف باور داریم؛ به لباس‌هایی که با تو حرکت می‌کنند و جایی برای خودت بودن می‌سازند. لیدیلند۸۶۶، همراه هر روز و هر تمرین تو.
     </p>
-    <a href="/about" class="btn btn-dark">داستان لیدی‌لند ←</a>
+    <a href="/about" class="btn btn-dark">داستان لیدیلند۸۶۶ ←</a>
   </div>
   <div class="split-media">
-    <img src="/assets/images/story.jpg" alt="داستان برند لیدیلند" width="640" height="480" loading="lazy" />
+    <img src="/assets/images/story.jpg" alt="داستان برند لیدیلند۸۶۶" width="640" height="480" loading="lazy" />
   </div>
 </section>
 
 <!-- Featured Showcase Grid -->
 <section class="section container">
   <div class="section-head">
-    <h2 class="section-title">ویترین برگزیده لیدیلند</h2>
+    <h2 class="section-title">ویترین برگزیده لیدیلند۸۶۶</h2>
     <a href="/shop" class="section-link">مشاهده همه محصولات ←</a>
   </div>
   <div class="product-grid">

@@ -57,18 +57,26 @@
     <label class="form-label">کد HTML رسمی اینماد (پس از ثبت دامنه و دریافت از enamad.ir اینجا قرار دهید)</label>
     <textarea name="enamad_code" class="form-control" dir="ltr" placeholder='<a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=..."><img ...></a>'><?= e($settings['enamad_code'] ?? '') ?></textarea>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">
     <div class="form-field">
       <label class="form-label">تلفن پشتیبانی</label>
       <input type="text" name="store_phone" class="form-control" value="<?= e($settings['store_phone'] ?? '') ?>">
     </div>
     <div class="form-field">
-      <label class="form-label">اینستاگرام</label>
-      <input type="text" name="instagram_handle" class="form-control" dir="ltr" value="<?= e($settings['instagram_handle'] ?? '') ?>">
-    </div>
-    <div class="form-field">
       <label class="form-label">نشانی فروشگاه</label>
       <input type="text" name="store_address" class="form-control" value="<?= e($settings['store_address'] ?? '') ?>">
+    </div>
+    <div class="form-field">
+      <label class="form-label">آیدی نمایشی اینستاگرام</label>
+      <input type="text" name="instagram_handle" class="form-control" dir="ltr" value="<?= e($settings['instagram_handle'] ?? '@leydiland_866') ?>">
+    </div>
+    <div class="form-field">
+      <label class="form-label">لینک صفحه اینستاگرام</label>
+      <input type="url" name="instagram_url" class="form-control" dir="ltr" value="<?= e($settings['instagram_url'] ?? 'https://www.instagram.com/leydiland_866/') ?>">
+    </div>
+    <div class="form-field" style="grid-column:1 / -1">
+      <label class="form-label">لینک چنل فروشگاه در بله (Bale)</label>
+      <input type="url" name="bale_url" class="form-control" dir="ltr" value="<?= e($settings['bale_url'] ?? 'https://ble.ir/leydiland866') ?>">
     </div>
   </div>
 

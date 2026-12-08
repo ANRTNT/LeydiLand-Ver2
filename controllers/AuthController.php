@@ -21,8 +21,8 @@ class AuthController
             redirect(str_starts_with($next, '/') ? $next : '/account');
         }
         $next = $_GET['next'] ?? '/account';
-        $pageTitle = 'ورود و ثبت‌نام با کد پیامکی | لیدیلند (LeydiLand)';
-        $pageDesc = 'ورود سریع و امن به حساب کاربری فروشگاه اسپورت لیدیلند با تایید پیامکی شماره موبایل.';
+        $pageTitle = 'ورود و ثبت‌نام با کد پیامکی | لیدیلند۸۶۶ (LeydiLand866)';
+        $pageDesc = 'ورود سریع و امن به حساب کاربری فروشگاه اسپورت لیدیلند۸۶۶ با تایید پیامکی شماره موبایل.';
         require BASE_PATH . '/views/layouts/header.php';
         require BASE_PATH . '/views/store/login.php';
         require BASE_PATH . '/views/layouts/footer.php';

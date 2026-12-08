@@ -7,9 +7,9 @@ foreach (($_SESSION['cart'] ?? []) as $cItem) {
     $cartCount += max(0, (int)($cItem['qty'] ?? 0));
 }
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$metaTitle = $pageTitle ?? 'لیدیلند | leydiland — پوشاک ورزشی و روزمره زنانه';
-$metaDesc = $pageDesc ?? 'فروشگاه آنلاین پوشاک اسپورت لیدیلند (LeydiLand): طراحی ساده، عملکرد بی‌مرز. خرید تیشرت، لگ، نیم‌تنه، ژاکت و ست باشگاهی.';
-$metaKeywords = $pageKeywords ?? 'لیدیلند, LeydiLand, پوشاک اسپورت, لباس ورزشی زنانه, فروشگاه آنلاین لباس اسپورت';
+$metaTitle = $pageTitle ?? 'لیدیلند۸۶۶ | LeydiLand866 — پوشاک ورزشی و روزمره زنانه';
+$metaDesc = $pageDesc ?? 'فروشگاه آنلاین پوشاک اسپورت لیدیلند۸۶۶ (LeydiLand866): طراحی ساده، عملکرد بی‌مرز. خرید تیشرت، لگ، نیم‌تنه، ژاکت و ست باشگاهی.';
+$metaKeywords = $pageKeywords ?? 'لیدیلند۸۶۶, لیدیلند, LeydiLand866, LeydiLand, پوشاک اسپورت, لباس ورزشی زنانه, فروشگاه آنلاین لباس اسپورت';
 $canonicalUrl = BASE_URL . $currentPath;
 $metaImage = $ogImage ?? (BASE_URL . '/assets/images/logo.jpg');
 $flash = getFlash();
@@ -35,7 +35,7 @@ $flash = getFlash();
   <!-- Open Graph / Bilingual SEO -->
   <meta property="og:locale" content="fa_IR">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="لیدیلند | LeydiLand">
+  <meta property="og:site_name" content="لیدیلند۸۶۶ | LeydiLand866">
   <meta property="og:title" content="<?= e($metaTitle) ?>">
   <meta property="og:description" content="<?= e($metaDesc) ?>">
   <meta property="og:url" content="<?= e($canonicalUrl) ?>">
@@ -48,8 +48,8 @@ $flash = getFlash();
   <?= json_encode([
       '@context' => 'https://schema.org',
       '@type' => 'ClothingStore',
-      'name' => 'لیدیلند',
-      'alternateName' => ['LeydiLand', 'لیدی لند'],
+      'name' => 'لیدیلند۸۶۶',
+      'alternateName' => ['LeydiLand866', 'لیدیلند', 'LeydiLand'],
       'url' => BASE_URL,
       'logo' => BASE_URL . '/assets/images/logo.jpg',
       'description' => $metaDesc,
@@ -66,7 +66,7 @@ $flash = getFlash();
       'sku' => $schemaProduct['sku'],
       'image' => BASE_URL . $schemaProduct['main_image'],
       'description' => $schemaProduct['description'] ?? '',
-      'brand' => ['@type' => 'Brand', 'name' => 'LeydiLand لیدیلند'],
+      'brand' => ['@type' => 'Brand', 'name' => 'LeydiLand866 لیدیلند۸۶۶'],
       'offers' => [
           '@type' => 'Offer',
           'priceCurrency' => 'IRT',
@@ -83,7 +83,7 @@ $flash = getFlash();
 <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
 
 <div class="announcement-bar" role="region" aria-label="اطلاعیه ارسال">
-  <p>ارسال سریع به سراسر ایران با پست و تیپاکس • پیک شهری ساری • <span class="en-font" translate="no">leydiland</span></p>
+  <p>ارسال سریع به سراسر ایران با پست و تیپاکس • پیک شهری ساری • <span class="en-font" translate="no">LeydiLand866</span></p>
 </div>
 
 <header class="site-header">
@@ -97,8 +97,8 @@ $flash = getFlash();
         </svg>
       </button>
       <a href="/" class="brand-logo" translate="no">
-        <img src="/assets/images/logo.jpg" alt="لوگوی لیدیلند leydiland" class="brand-logo-img" width="40" height="40" />
-        <span>leydiland <span class="brand-sub">لیدیلند</span></span>
+        <img src="/assets/images/logo.jpg" alt="لوگوی لیدیلند۸۶۶ LeydiLand866" class="brand-logo-img" width="40" height="40" />
+        <span>leydiland866 <span class="brand-sub">لیدیلند۸۶۶</span></span>
       </a>
     </div>
 
@@ -139,7 +139,7 @@ $flash = getFlash();
     <div class="header-actions">
       <div class="header-search-wrap">
         <form action="/shop" method="get" class="header-search-form" role="search">
-          <input type="search" name="q" id="headerSearchInput" aria-label="جستجوی محصولات" placeholder="جستجو در لیدیلند…" value="<?= e($_GET['q'] ?? '') ?>" autocomplete="off">
+          <input type="search" name="q" id="headerSearchInput" aria-label="جستجوی محصولات" placeholder="جستجو در لیدیلند۸۶۶…" value="<?= e($_GET['q'] ?? '') ?>" autocomplete="off">
           <button type="submit" class="header-search-btn" aria-label="جستجو">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
@@ -184,7 +184,7 @@ $flash = getFlash();
             </a>
             <div class="user-menu-dropdown">
               <div class="user-menu-head">
-                <strong><?= e($loggedUser['full_name'] ?: 'مشتری لیدیلند') ?></strong>
+                <strong><?= e($loggedUser['full_name'] ?: 'مشتری لیدیلند۸۶۶') ?></strong>
                 <span dir="ltr"><?= e($loggedUser['mobile']) ?></span>
               </div>
               <a href="/account">مشخصات حساب کاربری</a>
@@ -219,7 +219,7 @@ $flash = getFlash();
   <!-- Mobile Navigation Panel -->
   <nav class="mobile-nav" id="mobileNavPanel" aria-label="منوی موبایل" hidden>
     <form action="/shop" method="get" style="margin-bottom:8px">
-      <input type="search" name="q" class="form-control" aria-label="جستجو در محصولات" placeholder="جستجو در محصولات لیدیلند…" value="<?= e($_GET['q'] ?? '') ?>">
+      <input type="search" name="q" class="form-control" aria-label="جستجو در محصولات" placeholder="جستجو در محصولات لیدیلند۸۶۶…" value="<?= e($_GET['q'] ?? '') ?>">
     </form>
     <a href="/">خانه</a>
     <a href="/shop">همه محصولات و دسته‌بندی‌ها</a>

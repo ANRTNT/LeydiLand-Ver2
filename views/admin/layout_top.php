@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>پنل مدیریت | لیدیلند LeydiLand</title>
+  <title>پنل مدیریت | لیدیلند۸۶۶ LeydiLand866</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   <style>
     .admin-shell { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
@@ -26,10 +26,10 @@
 <div class="admin-shell">
   <aside class="admin-sidebar">
     <div style="display:flex;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:20px">
-      <img src="/assets/images/logo.jpg" alt="لیدیلند" style="width:40px;height:40px;border-radius:50%;background:#fff">
+      <img src="/assets/images/logo.jpg" alt="لیدیلند۸۶۶" style="width:40px;height:40px;border-radius:50%;background:#fff">
       <div>
-        <strong style="display:block;font-size:15px">پنل مدیریت لیدیلند</strong>
-        <span class="en-font" style="font-size:10px;color:#a1a1aa">LEYDILAND ADMIN</span>
+        <strong style="display:block;font-size:15px">پنل مدیریت لیدیلند۸۶۶</strong>
+        <span class="en-font" style="font-size:10px;color:#a1a1aa">LEYDILAND866 ADMIN</span>
       </div>
     </div>
 

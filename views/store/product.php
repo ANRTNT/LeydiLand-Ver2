@@ -46,7 +46,7 @@ foreach ($sizes as $sKey => $sQty) {
 
     <!-- Product Info -->
     <div>
-      <span class="pdp-eyebrow en-font" dir="ltr" translate="no"><?= e($product['title_en'] ?? 'LEYDILAND STUDIO') ?> • SKU: <?= e($product['sku']) ?></span>
+      <span class="pdp-eyebrow en-font" dir="ltr" translate="no"><?= e($product['title_en'] ?? 'LEYDILAND866 STUDIO') ?> • SKU: <?= e($product['sku']) ?></span>
       <h1 class="pdp-title"><?= e($product['title_fa']) ?></h1>
 
       <div class="pdp-price">
