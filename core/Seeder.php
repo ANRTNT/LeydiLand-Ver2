@@ -44,6 +44,7 @@ class Seeder
         // 2. Users (Admin + Demo Customer)
         if (!$db->findWhere('users', ['mobile' => DEFAULT_ADMIN_MOBILE])) {
             $db->insert('users', [
+                'username' => DEFAULT_ADMIN_USERNAME,
                 'mobile' => DEFAULT_ADMIN_MOBILE,
                 'full_name' => 'مدیر فروشگاه لیدیلند۸۶۶',
                 'email' => 'admin@leydiland.ir',

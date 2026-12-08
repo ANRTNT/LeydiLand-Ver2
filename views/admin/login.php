@@ -22,20 +22,20 @@
   <form action="/admin/login" method="post">
     <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
     <div class="form-field">
-      <label class="form-label">شماره موبایل مدیر</label>
-      <input type="tel" name="mobile" class="form-control" dir="ltr" required value="09120000000">
+      <label class="form-label" for="adminUsernameInput">نام کاربری مدیر</label>
+      <input type="text" id="adminUsernameInput" name="username" class="form-control" dir="ltr" autocomplete="username" required value="<?= e(DEFAULT_ADMIN_USERNAME) ?>">
     </div>
     <div class="form-field">
-      <label class="form-label">رمز عبور</label>
-      <input type="password" name="password" class="form-control" dir="ltr" required placeholder="••••••••">
+      <label class="form-label" for="adminPasswordInput">رمز عبور</label>
+      <input type="password" id="adminPasswordInput" name="password" class="form-control" dir="ltr" autocomplete="current-password" required placeholder="••••••••">
     </div>
     <button type="submit" class="btn btn-dark btn-block">ورود به پنل مدیریت</button>
   </form>
 
   <div class="alert alert-info mt-3" style="font-size:12px;margin-bottom:0">
     اطلاعات پیش‌فرض تست محلی:<br>
-    موبایل: <span dir="ltr"><strong>09120000000</strong></span> | رمز: <span dir="ltr"><strong>LeydiAdmin@2026</strong></span><br>
-    (پس از اولین ورود، رمز را در بخش تنظیمات تغییر دهید)
+    نام کاربری: <span dir="ltr"><strong><?= e(DEFAULT_ADMIN_USERNAME) ?></strong></span> | رمز: <span dir="ltr"><strong>LeydiAdmin@2026</strong></span><br>
+    (پس از راه‌اندازی، نام کاربری و رمز را در بخش تنظیمات تغییر دهید)
   </div>
 
   <div class="text-center mt-3">

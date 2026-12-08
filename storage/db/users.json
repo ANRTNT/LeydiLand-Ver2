@@ -2,6 +2,7 @@
     "auto_inc": 3,
     "rows": [
         {
+            "username": "leydiland_mgr",
             "mobile": "09120000000",
             "full_name": "مدیر فروشگاه لیدیلند۸۶۶",
             "email": "admin@leydiland.ir",
@@ -9,7 +10,7 @@
             "password_hash": "$2y$10$l\/cB1iVkUdCEw.jXtXxpGuSlU\/IV5KyRbMxTYoXwUDGtiPRddgpIG",
             "created_at": "2026-12-08 08:17:31",
             "id": 1,
-            "last_login_at": "2026-12-08 09:23:56"
+            "last_login_at": "2026-12-08 09:50:19"
         },
         {
             "mobile": "09121112233",
@@ -21,7 +22,7 @@
             "role": "customer",
             "created_at": "2026-12-08 08:17:31",
             "id": 2,
-            "last_login_at": "2026-12-08 09:23:56",
+            "last_login_at": "2026-12-08 09:50:19",
             "wishlist_json": "[]"
         }
     ]

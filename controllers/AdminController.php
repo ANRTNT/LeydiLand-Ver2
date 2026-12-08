@@ -441,14 +441,33 @@ class AdminController
             }
         }
 
-        $newPass = trim((string)($_POST['new_admin_password'] ?? ''));
-        if ($newPass !== '' && strlen($newPass) >= 6) {
-            $admin = currentUser();
-            if ($admin) {
-                $this->db->update('users', (int)$admin['id'], [
-                    'password_hash' => password_hash($newPass, PASSWORD_DEFAULT),
-                ]);
+        $admin = currentUser();
+        $updates = [];
+        $newUsername = strtolower(trim((string)($_POST['new_admin_username'] ?? '')));
+        if ($newUsername !== '' && $admin) {
+            if (!preg_match('/^[a-z0-9._-]{3,50}$/', $newUsername)) {
+                setFlash('danger', 'نام کاربری باید بین ۳ تا ۵۰ کاراکتر و شامل حروف انگلیسی، عدد یا _ . - باشد.');
+                redirect('/admin/settings');
             }
+            $conflict = $this->db->findWhere('users', ['username' => $newUsername]);
+            if ($conflict && (int)$conflict['id'] !== (int)$admin['id']) {
+                setFlash('danger', 'این نام کاربری قبلا ثبت شده است.');
+                redirect('/admin/settings');
+            }
+            $updates['username'] = $newUsername;
+        }
+
+        $newPass = trim((string)($_POST['new_admin_password'] ?? ''));
+        if ($newPass !== '') {
+            if (strlen($newPass) < 6) {
+                setFlash('danger', 'رمز عبور جدید باید حداقل ۶ کاراکتر باشد.');
+                redirect('/admin/settings');
+            }
+            $updates['password_hash'] = password_hash($newPass, PASSWORD_DEFAULT);
+        }
+
+        if ($admin && $updates) {
+            $this->db->update('users', (int)$admin['id'], $updates);
         }
 
         setFlash('success', 'تنظیمات با موفقیت ذخیره شد.');

@@ -39,6 +39,11 @@ class AuthController
             jsonResponse(['ok' => false, 'message' => 'شماره موبایل معتبر وارد کنید (مثال: ۰۹۱۲۳۴۵۶۷۸۹).'], 422);
         }
 
+        $targetUser = $this->db->findWhere('users', ['mobile' => $mobile]);
+        if ($targetUser && ($targetUser['role'] ?? '') === 'admin') {
+            jsonResponse(['ok' => false, 'message' => 'ورود مدیران فقط از طریق صفحه ورود مدیر و با رمز عبور امکان‌پذیر است.'], 403);
+        }
+
         // Check cooldown (prevent spam within 30 seconds)
         $existing = $this->db->where('otp_codes', ['mobile' => $mobile], 'id', 'DESC', 1);
         if (!empty($existing[0])) {
@@ -110,6 +115,9 @@ class AuthController
 
         // Find or create user
         $user = $this->db->findWhere('users', ['mobile' => $mobile]);
+        if ($user && ($user['role'] ?? '') === 'admin') {
+            jsonResponse(['ok' => false, 'message' => 'ورود مدیران از طریق کد تایید پیامکی مجاز نیست. از صفحه ورود مدیر استفاده کنید.'], 403);
+        }
         $isNew = false;
         if (!$user) {
             $isNew = true;
@@ -190,19 +198,112 @@ class AuthController
             redirect('/admin/login');
         }
 
-        $mobile = normalizeMobile($_POST['mobile'] ?? '');
+        $username = strtolower(trim((string)($_POST['username'] ?? '')));
         $password = (string)($_POST['password'] ?? '');
+        $rateKey = $this->adminRateLimitKey($username !== '' ? $username : 'empty');
 
-        $user = $this->db->findWhere('users', ['mobile' => $mobile, 'role' => 'admin']);
-        if (!$user || empty($user['password_hash']) || !password_verify($password, $user['password_hash'])) {
-            setFlash('danger', 'شماره موبایل یا رمز عبور مدیر اشتباه است.');
+        $lockedSeconds = $this->getAdminLockoutRemaining($rateKey);
+        if ($lockedSeconds > 0) {
+            $mins = max(1, (int)ceil($lockedSeconds / 60));
+            setFlash('danger', 'تعداد تلاش‌های ناموفق بیش از حد مجاز است. لطفا ' . toPersianDigits($mins) . ' دقیقه دیگر مجددا تلاش کنید.');
             redirect('/admin/login');
         }
 
+        $user = $username !== '' ? $this->db->findWhere('users', ['username' => $username, 'role' => 'admin']) : null;
+        if (!$user && $username === strtolower(DEFAULT_ADMIN_USERNAME)) {
+            $legacyAdmin = $this->db->findWhere('users', ['mobile' => DEFAULT_ADMIN_MOBILE, 'role' => 'admin']);
+            if ($legacyAdmin && empty($legacyAdmin['username'])) {
+                $user = $legacyAdmin;
+            }
+        }
+        if (!$user || empty($user['password_hash']) || !password_verify($password, $user['password_hash'])) {
+            $attemptsLeft = $this->recordAdminFailedAttempt($rateKey);
+            if ($attemptsLeft <= 0) {
+                setFlash('danger', 'تعداد تلاش‌های ناموفق به حد نصاب رسید. ورود به مدت ۱۵ دقیقه مسدود شد.');
+            } else {
+                setFlash('danger', 'نام کاربری یا رمز عبور مدیر اشتباه است. (' . toPersianDigits($attemptsLeft) . ' تلاش باقی‌مانده)');
+            }
+            redirect('/admin/login');
+        }
+
+        $this->clearAdminRateLimit($rateKey);
         $_SESSION['user_id'] = (int)$user['id'];
         session_regenerate_id(true);
         $this->db->update('users', (int)$user['id'], ['last_login_at' => date('Y-m-d H:i:s')]);
         redirect('/admin');
+    }
+
+    private function adminRateLimitKey(string $mobile): string
+    {
+        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+        return hash('sha256', $ip . '|' . $mobile);
+    }
+
+    private function updateAdminRateLimitStore(callable $callback)
+    {
+        $file = STORAGE_PATH . '/admin_rate_limit.json';
+        if (!is_dir(STORAGE_PATH)) {
+            @mkdir(STORAGE_PATH, 0755, true);
+        }
+        $fp = fopen($file, 'c+');
+        if (!$fp) {
+            return null;
+        }
+        flock($fp, LOCK_EX);
+        $raw = stream_get_contents($fp);
+        $data = is_string($raw) && $raw !== '' ? (json_decode($raw, true) ?: []) : [];
+        $now = time();
+        foreach ($data as $k => $entry) {
+            $exp = max((int)($entry['locked_until'] ?? 0), (int)($entry['last_attempt'] ?? 0) + 900);
+            if ($exp < $now) {
+                unset($data[$k]);
+            }
+        }
+        $result = $callback($data, $now);
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($data, JSON_UNESCAPED_UNICODE));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        return $result;
+    }
+
+    private function getAdminLockoutRemaining(string $key): int
+    {
+        $rem = $this->updateAdminRateLimitStore(function (array $data, int $now) use ($key) {
+            $lockedUntil = (int)($data[$key]['locked_until'] ?? 0);
+            return max(0, $lockedUntil - $now);
+        });
+        return (int)($rem ?? 0);
+    }
+
+    private function recordAdminFailedAttempt(string $key): int
+    {
+        $maxAttempts = 5;
+        $lockSeconds = 900;
+        $left = $this->updateAdminRateLimitStore(function (array &$data, int $now) use ($key, $maxAttempts, $lockSeconds) {
+            $entry = $data[$key] ?? ['count' => 0, 'last_attempt' => $now, 'locked_until' => 0];
+            if (($now - (int)$entry['last_attempt']) > $lockSeconds) {
+                $entry['count'] = 0;
+            }
+            $entry['count']++;
+            $entry['last_attempt'] = $now;
+            if ($entry['count'] >= $maxAttempts) {
+                $entry['locked_until'] = $now + $lockSeconds;
+            }
+            $data[$key] = $entry;
+            return max(0, $maxAttempts - $entry['count']);
+        });
+        return (int)($left ?? 0);
+    }
+
+    private function clearAdminRateLimit(string $key): void
+    {
+        $this->updateAdminRateLimitStore(function (array &$data) use ($key) {
+            unset($data[$key]);
+            return true;
+        });
     }
 
     public function logout(): void

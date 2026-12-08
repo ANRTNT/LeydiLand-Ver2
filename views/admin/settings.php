@@ -80,10 +80,17 @@
     </div>
   </div>
 
-  <h3 style="border-bottom:1px solid var(--border);padding-bottom:8px">۴. تغییر رمز عبور مدیر (اختیاری)</h3>
-  <div class="form-field" style="max-width:340px">
-    <label class="form-label">رمز عبور جدید (حداقل ۶ کاراکتر)</label>
-    <input type="password" name="new_admin_password" class="form-control" dir="ltr" placeholder="خالی بگذارید اگر تغییری نمی‌دهید">
+  <h3 style="border-bottom:1px solid var(--border);padding-bottom:8px">۴. تغییر نام کاربری و رمز عبور مدیر</h3>
+  <?php $adminAcc = currentUser(); ?>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px;margin-bottom:18px">
+    <div class="form-field" style="margin-bottom:0">
+      <label class="form-label">نام کاربری مدیر (حروف انگلیسی و عدد)</label>
+      <input type="text" name="new_admin_username" class="form-control" dir="ltr" value="<?= e($adminAcc['username'] ?? DEFAULT_ADMIN_USERNAME) ?>" placeholder="leydiland_mgr">
+    </div>
+    <div class="form-field" style="margin-bottom:0">
+      <label class="form-label">رمز عبور جدید (حداقل ۶ کاراکتر)</label>
+      <input type="password" name="new_admin_password" class="form-control" dir="ltr" placeholder="خالی بگذارید اگر تغییری نمی‌دهید">
+    </div>
   </div>
 
   <button type="submit" class="btn btn-dark">ذخیره تمام تنظیمات</button>

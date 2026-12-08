@@ -14,7 +14,10 @@ $baleHref = !empty($baleUrl) ? $baleUrl : 'https://ble.ir/leydiland866';
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <a href="/shop" class="btn btn-dark">مشاهده کلکسیون ←</a>
-      <a href="<?= e($baleHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline">چنل فروشگاه در بله ←</a>
+      <a href="<?= e($baleHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:8px">
+        <img src="/assets/images/bale-logo.png" alt="لوگوی بله" width="20" height="20" style="width:20px;height:20px;object-fit:contain;background:#fff;border-radius:5px;padding:2px" />
+        <span>چنل فروشگاه در بله</span>
+      </a>
     </div>
   </div>
   <div class="split-media">
@@ -48,23 +51,17 @@ $baleHref = !empty($baleUrl) ? $baleUrl : 'https://ble.ir/leydiland866';
       <div class="muted mt-1" style="font-size:13px">لیدیلند۸۶۶ • پوشاک ورزشی مینیمال</div>
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;line-height:2.1;text-align:right">
         <div><strong>تلفن پشتیبانی:</strong> <?= e($storePhone) ?></div>
-        <div>
-          <strong>اینستاگرام:</strong>
-          <a href="<?= e($instaHref) ?>" target="_blank" rel="noopener noreferrer" class="en-font" translate="no" style="text-decoration:underline;font-weight:600">
-            <?= e($instaHandle) ?>
-          </a>
-        </div>
-        <div>
-          <strong>چنل فروشگاه (بله):</strong>
-          <a href="<?= e($baleHref) ?>" target="_blank" rel="noopener noreferrer" class="en-font" translate="no" style="text-decoration:underline;font-weight:600">
-            ble.ir/leydiland866
-          </a>
-        </div>
         <div><strong>نشانی استودیو:</strong> <?= e($storeAddress) ?></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
-        <a href="<?= e($instaHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">اینستاگرام فروشگاه</a>
-        <a href="<?= e($baleHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">عضویت در چنل بله</a>
+        <a href="<?= e($instaHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">
+          <img src="/assets/images/instagram-logo.webp" alt="لوگوی اینستاگرام" width="18" height="18" style="width:18px;height:18px;object-fit:contain;background:#fff;border-radius:4px;padding:2px" />
+          <span>اینستاگرام</span>
+        </a>
+        <a href="<?= e($baleHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">
+          <img src="/assets/images/bale-logo.png" alt="لوگوی بله" width="18" height="18" style="width:18px;height:18px;object-fit:contain;background:#fff;border-radius:4px;padding:2px" />
+          <span>چنل بله</span>
+        </a>
       </div>
     </aside>
   </div>

@@ -29,6 +29,7 @@ define('DB_PASS', getenv('LEYDILAND_DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 
 // Default Admin Seed Credentials (change immediately after first login in production!)
+define('DEFAULT_ADMIN_USERNAME', 'leydiland_mgr');
 define('DEFAULT_ADMIN_MOBILE', '09120000000');
 define('DEFAULT_ADMIN_PASSWORD', 'LeydiAdmin@2026');
 

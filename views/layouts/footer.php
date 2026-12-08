@@ -48,10 +48,16 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
         پشتیبانی: <?= e($storePhone) ?><br>
         نشانی: <?= e($storeAddress) ?>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-        <a href="<?= e($instaUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-social en-font">INSTAGRAM (<?= e($instaHandle) ?>)</a>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <a href="<?= e($instaUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-social" style="display:inline-flex;align-items:center;gap:8px">
+          <img src="/assets/images/instagram-logo.webp" alt="لوگوی اینستاگرام" width="22" height="22" style="width:22px;height:22px;object-fit:contain;background:#fff;border-radius:6px;padding:3px" />
+          <span>اینستاگرام</span>
+        </a>
         <span style="color:#52525B">/</span>
-        <a href="<?= e($baleUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-social">چنل بله (ble.ir/leydiland866)</a>
+        <a href="<?= e($baleUrl) ?>" target="_blank" rel="noopener noreferrer" class="footer-social" style="display:inline-flex;align-items:center;gap:8px">
+          <img src="/assets/images/bale-logo.png" alt="لوگوی بله" width="22" height="22" style="width:22px;height:22px;object-fit:contain;background:#fff;border-radius:6px;padding:3px" />
+          <span>چنل بله</span>
+        </a>
       </div>
     </div>
 
@@ -73,8 +79,6 @@ $footerCats = array_slice(getCategoryTree($dbFooter, true), 0, 5);
         <li><a href="/login">ورود / ثبت‌نام پیامکی</a></li>
         <li><a href="/account">حساب کاربری و سفارش‌ها</a></li>
         <li><a href="/cart">سبد خرید</a></li>
-        <li><a href="/sitemap.xml">نقشه سایت (SEO)</a></li>
-        <li><a href="/admin/login">ورود مدیر</a></li>
       </ul>
     </div>
 
