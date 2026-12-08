@@ -237,6 +237,56 @@ function parseProductSizes(array $product): array
     return [];
 }
 
+function parseProductSizeGuide(array $product): array
+{
+    $default = [
+        'headers' => ['دور سینه', 'دور کمر', 'دور باسن'],
+        'rows' => [
+            ['size' => 'S',  'vals' => ['۸۲–۸۸', '۶۴–۷۰', '۸۸–۹۴']],
+            ['size' => 'M',  'vals' => ['۸۸–۹۴', '۷۰–۷۶', '۹۴–۱۰۰']],
+            ['size' => 'L',  'vals' => ['۹۴–۱۰۰', '۷۶–۸۲', '۱۰۰–۱۰۶']],
+            ['size' => 'XL', 'vals' => ['۱۰۰–۱۰۶', '۸۲–۸۸', '۱۰۶–۱۱۲']],
+        ],
+    ];
+    if (empty($product['size_guide_json'])) {
+        return $default;
+    }
+    $decoded = is_array($product['size_guide_json'])
+        ? $product['size_guide_json']
+        : json_decode((string)$product['size_guide_json'], true);
+    if (!is_array($decoded) || empty($decoded['rows']) || !is_array($decoded['rows'])) {
+        return $default;
+    }
+    $headers = array_values(array_slice(array_pad((array)($decoded['headers'] ?? $default['headers']), 3, ''), 0, 3));
+    return [
+        'headers' => $headers,
+        'rows'    => $decoded['rows'],
+    ];
+}
+
+function getProductTabTexts(array $product): array
+{
+    $rawFeatures = trim((string)($product['features_text'] ?? ''));
+    $featuresList = $rawFeatures !== ''
+        ? array_values(array_filter(array_map('trim', preg_split('/\R/u', $rawFeatures) ?: []), fn($l) => $l !== ''))
+        : [
+            'جنس پارچه: ' . ($product['fabric'] ?: 'پنبه و الیاف ورزشی تنفس‌پذیر'),
+            'مناسب برای تمرینات ورزشی، پیلاتس و استایل روزمره',
+            'دوخت مقاوم با ثبات فرم پس از شستشو',
+            'امکان افزودن یادداشت اختصاصی سفارش زیر سبد خرید',
+        ];
+
+    $care = trim((string)($product['care_text'] ?? ''));
+    if ($care === '') {
+        $care = 'شستشو با آب سرد (حداکثر ۳۰ درجه) و شوینده ملایم. از سفیدکننده و خشک‌کن حرارتی استفاده نشود تا کشسانی و کیفیت بافت حفظ شود.';
+    }
+
+    return [
+        'features' => $featuresList,
+        'care'     => $care,
+    ];
+}
+
 function parseProductColors(array $product): array
 {
     if (!empty($product['colors_json'])) {

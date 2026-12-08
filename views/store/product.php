@@ -138,7 +138,7 @@ foreach ($sizes as $sKey => $sQty) {
       <?php endif; ?>
 
       <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:14px">
-        ✓ ارسال سفارش‌ها ۲ تا ۴ روز کاری پس از ثبت نهایی و واریزی • تحویل ۳ تا ۵ روز کاری بسته به شهر
+        ✓ کنترل لحظه‌ای موجودی رنگ و سایز و انتخاب دقیق پیش از ثبت سفارش
       </p>
     </div>
   </div>
@@ -147,43 +147,48 @@ foreach ($sizes as $sKey => $sQty) {
   <div class="pdp-tabs" role="tablist">
     <button type="button" class="pdp-tab is-active" onclick="switchPdpTab(this, 'tabDetails')">جزئیات محصول</button>
     <button type="button" class="pdp-tab" onclick="switchPdpTab(this, 'tabCare')">شستشو و نگهداری</button>
-    <button type="button" class="pdp-tab" onclick="switchPdpTab(this, 'tabShipping')">ارسال و بازگشت</button>
   </div>
 
+  <?php
+    $pTabs = getProductTabTexts($product);
+    $pGuide = parseProductSizeGuide($product);
+  ?>
   <div class="pdp-details-grid">
     <div>
       <div id="tabDetails" class="pdp-tab-panel">
         <h3 style="margin-top:0">ویژگی‌ها و طراحی</h3>
         <ul style="padding-right:18px;color:var(--ink-secondary);line-height:2">
-          <li>جنس پارچه: <?= e($product['fabric'] ?: 'پنبه و الیاف ورزشی تنفس‌پذیر') ?></li>
-          <li>مناسب برای تمرینات ورزشی، پیلاتس و استایل کژوال روزمره</li>
-          <li>دوخت مقاوم با ثبات فرم پس از شستشو</li>
-          <li>امکان افزودن یادداشت اختصاصی سفارش زیر سبد خرید</li>
+          <?php foreach ($pTabs['features'] as $featLine): ?>
+            <li><?= e($featLine) ?></li>
+          <?php endforeach; ?>
         </ul>
       </div>
       <div id="tabCare" class="pdp-tab-panel" hidden>
         <h3 style="margin-top:0">راهنمای نگهداری و شستشو</h3>
-        <p style="color:var(--ink-secondary);line-height:2">
-          شستشو با آب سرد (حداکثر ۳۰ درجه) و شوینده ملایم. از سفیدکننده و خشک‌کن حرارتی استفاده نشود تا کشسانی و کیفیت بافت حفظ شود.
-        </p>
-      </div>
-      <div id="tabShipping" class="pdp-tab-panel" hidden>
-        <h3 style="margin-top:0">شرایط ارسال و بازگشت</h3>
-        <p style="color:var(--ink-secondary);line-height:2">
-          سفارش‌ها پس از واریزی و ثبت نهایی ظرف <strong>۲ تا ۴ روز کاری</strong> ارسال می‌شوند و پس از ارسال (بسته به شهر مقصد) طی <strong>۳ تا ۵ روز کاری</strong> با پست پیشتاز یا پیک اختصاصی ساری به دست شما خواهند رسید.
-        </p>
+        <p style="color:var(--ink-secondary);line-height:2"><?= nl2br(e($pTabs['care'])) ?></p>
       </div>
     </div>
 
     <div>
-      <h3 style="margin-top:0">راهنمای سایز استاندارد (سانتی‌متر)</h3>
+      <h3 style="margin-top:0">راهنمای سایز (سانتی‌متر)</h3>
       <table class="size-table">
-        <thead><tr><th>سایز</th><th>دور سینه</th><th>دور کمر</th><th>دور باسن</th></tr></thead>
+        <thead>
+          <tr>
+            <th>سایز</th>
+            <?php foreach ($pGuide['headers'] as $hdr): ?>
+              <th><?= e($hdr) ?></th>
+            <?php endforeach; ?>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>S</td><td>۸۲–۸۸</td><td>۶۴–۷۰</td><td>۸۸–۹۴</td></tr>
-          <tr><td>M</td><td>۸۸–۹۴</td><td>۷۰–۷۶</td><td>۹۴–۱۰۰</td></tr>
-          <tr><td>L</td><td>۹۴–۱۰۰</td><td>۷۶–۸۲</td><td>۱۰۰–۱۰۶</td></tr>
-          <tr><td>XL</td><td>۱۰۰–۱۰۶</td><td>۸۲–۸۸</td><td>۱۰۶–۱۱۲</td></tr>
+          <?php foreach ($pGuide['rows'] as $row): $vals = array_pad((array)($row['vals'] ?? []), 3, '-'); ?>
+            <tr>
+              <td><?= e((string)($row['size'] ?? '')) ?></td>
+              <td><?= e((string)$vals[0]) ?></td>
+              <td><?= e((string)$vals[1]) ?></td>
+              <td><?= e((string)$vals[2]) ?></td>
+            </tr>
+          <?php endforeach; ?>
         </tbody>
       </table>
     </div>

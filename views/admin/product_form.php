@@ -168,6 +168,76 @@ $gallery = $isEdit ? (json_decode((string)($product['gallery_json'] ?? '[]'), tr
     <textarea name="description" class="form-control"><?= e($product['description'] ?? '') ?></textarea>
   </div>
 
+  <?php
+    $sg = parseProductSizeGuide($isEdit ? $product : []);
+  ?>
+  <!-- Per-Product Tabs: Features & Care -->
+  <div style="border:1px solid var(--border);padding:16px;margin-bottom:16px;background:var(--surface)">
+    <strong style="display:block;margin-bottom:6px">جزئیات تب‌های صفحه محصول (ویژگی‌ها و شستشو/نگهداری)</strong>
+    <span class="muted" style="font-size:12px;display:block;margin-bottom:14px">هر بخشی را خالی بگذارید، متن استاندارد فروشگاه به‌صورت خودکار برای آن نمایش داده می‌شود.</span>
+
+    <div class="form-field">
+      <label class="form-label">ویژگی‌ها و طراحی (هر ویژگی را در یک خط جدا بنویسید)</label>
+      <textarea name="features_text" class="form-control" style="height:88px" placeholder="مثال:&#10;پارچه نخ‌پنبه تنفس‌پذیر با گرماژ بالا&#10;تن‌خور آزاد و مناسب استایل روزمره&#10;دوخت مقاوم با ثبات رنگ پس از شستشو"><?= e($product['features_text'] ?? '') ?></textarea>
+    </div>
+
+    <div class="form-field" style="margin-bottom:0">
+      <label class="form-label">شستشو و نگهداری</label>
+      <textarea name="care_text" class="form-control" style="height:84px" placeholder="مثال: شستشو با آب سرد ۳۰ درجه و شوینده ملایم، بدون خشک‌کن حرارتی..."><?= e($product['care_text'] ?? '') ?></textarea>
+    </div>
+  </div>
+
+  <!-- Editable Per-Product Size Guide Table -->
+  <div style="border:1px solid var(--border);padding:16px;margin-bottom:16px;background:var(--surface)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div>
+        <strong style="display:block">جدول راهنمای سایز اختصاصی محصول (سانتی‌متر)</strong>
+        <span class="muted" style="font-size:12px">نام ستون‌ها و مقادیر هر سایز را می‌توانید متناسب با شومیز، شلوار، لگ یا کراپ تغییر دهید.</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="addSizeGuideRow()">+ افزودن ردیف سایز</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="sizeGuideAdminTable" style="background:#fff">
+        <thead>
+          <tr>
+            <th style="width:110px">سایز</th>
+            <th><input type="text" name="sg_headers[]" class="form-control" style="height:34px;font-size:12px;font-weight:700" value="<?= e($sg['headers'][0] ?? 'دور سینه') ?>" placeholder="مثلا دور سینه / کمر"></th>
+            <th><input type="text" name="sg_headers[]" class="form-control" style="height:34px;font-size:12px;font-weight:700" value="<?= e($sg['headers'][1] ?? 'دور کمر') ?>" placeholder="مثلا دور کمر / باسن"></th>
+            <th><input type="text" name="sg_headers[]" class="form-control" style="height:34px;font-size:12px;font-weight:700" value="<?= e($sg['headers'][2] ?? 'دور باسن') ?>" placeholder="مثلا دور باسن / قد"></th>
+            <th style="width:70px">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="sizeGuideRowsBody">
+          <?php foreach ($sg['rows'] as $row): $vals = array_pad((array)($row['vals'] ?? []), 3, ''); ?>
+            <tr>
+              <td><input type="text" name="sg_size[]" class="form-control en-font" style="height:34px;font-size:12px" dir="ltr" value="<?= e((string)($row['size'] ?? '')) ?>" placeholder="S"></td>
+              <td><input type="text" name="sg_c1[]" class="form-control" style="height:34px;font-size:12px" value="<?= e((string)$vals[0]) ?>" placeholder="۸۲–۸۸"></td>
+              <td><input type="text" name="sg_c2[]" class="form-control" style="height:34px;font-size:12px" value="<?= e((string)$vals[1]) ?>" placeholder="۶۴–۷۰"></td>
+              <td><input type="text" name="sg_c3[]" class="form-control" style="height:34px;font-size:12px" value="<?= e((string)$vals[2]) ?>" placeholder="۸۸–۹۴"></td>
+              <td><button type="button" class="btn btn-outline btn-sm" style="height:32px;padding:0 10px;color:var(--danger);border-color:var(--border)" onclick="this.closest('tr').remove()">×</button></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    function addSizeGuideRow() {
+      const tbody = document.getElementById('sizeGuideRowsBody');
+      if (!tbody) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" name="sg_size[]" class="form-control en-font" style="height:34px;font-size:12px" dir="ltr" placeholder="Free"></td>
+        <td><input type="text" name="sg_c1[]" class="form-control" style="height:34px;font-size:12px" placeholder="-"></td>
+        <td><input type="text" name="sg_c2[]" class="form-control" style="height:34px;font-size:12px" placeholder="-"></td>
+        <td><input type="text" name="sg_c3[]" class="form-control" style="height:34px;font-size:12px" placeholder="-"></td>
+        <td><button type="button" class="btn btn-outline btn-sm" style="height:32px;padding:0 10px;color:var(--danger);border-color:var(--border)" onclick="this.closest('tr').remove()">×</button></td>
+      `;
+      tbody.appendChild(tr);
+    }
+  </script>
+
   <div style="display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap">
     <label><input type="checkbox" name="is_new" value="1" <?= (!$isEdit || !empty($product['is_new'])) ? 'checked' : '' ?>> نمایش در جدیدترین‌های هفته</label>
     <label><input type="checkbox" name="is_featured" value="1" <?= (!empty($product['is_featured'])) ? 'checked' : '' ?>> محصول ویژه صفحه اصلی</label>

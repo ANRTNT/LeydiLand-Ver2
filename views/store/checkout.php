@@ -92,9 +92,10 @@ $defaultShipCost = $shippingOptions[$defaultShipKey]['cost'];
         توجه: گزینه «ارسال داخل شهری (پیک)» فقط در صورت انتخاب استان <strong>مازندران</strong>، شهر <strong>ساری</strong> و کد پستی بین <strong>۴۸۱۱ تا ۴۸۱۹</strong> فعال و نمایش داده می‌شود.
       </div>
 
-      <div class="alert alert-info" style="margin-bottom:20px;line-height:1.9">
-        <strong>زمان ارسال و تحویل سفارش‌ها:</strong><br>
-        پس از واریزی و ثبت سفارش نهایی، سفارش شما ظرف <strong>۲ تا ۴ روز کاری</strong> آماده‌سازی و ارسال می‌شود. پس از ارسال، مرسوله بسته به شهر مقصد طی <strong>۳ تا ۵ روز کاری</strong> به دست شما خواهد رسید.
+      <div class="alert alert-info" style="margin-bottom:20px;line-height:1.95">
+        <strong>شرایط ارسال و بازگشت سفارش‌ها:</strong><br>
+        • پس از واریزی و ثبت سفارش نهایی، سفارش شما ظرف <strong>۲ تا ۴ روز کاری</strong> آماده‌سازی و ارسال می‌شود و بسته به شهر مقصد طی <strong>۳ تا ۵ روز کاری</strong> تحویل خواهد شد.<br>
+        • امکان هماهنگی برای تعویض سایز یا بازگشت کالا در صورت استفاده نشدن و سلامت تگ و بسته‌بندی تا <strong>۷ روز پس از تحویل</strong> با تماس با پشتیبانی فروشگاه فراهم است.
       </div>
 
       <div class="field">

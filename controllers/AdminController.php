@@ -155,6 +155,37 @@ class AdminController
         }
         $fabric = trim((string)($_POST['fabric'] ?? ''));
         $description = trim((string)($_POST['description'] ?? ''));
+        $featuresText = trim((string)($_POST['features_text'] ?? ''));
+        $careText = trim((string)($_POST['care_text'] ?? ''));
+
+        // Custom per-product Size Guide table
+        $sgHeadersRaw = (array)($_POST['sg_headers'] ?? ['دور سینه', 'دور کمر', 'دور باسن']);
+        $sgHeaders = [
+            trim((string)($sgHeadersRaw[0] ?? 'دور سینه')) ?: 'ستون ۱',
+            trim((string)($sgHeadersRaw[1] ?? 'دور کمر')) ?: 'ستون ۲',
+            trim((string)($sgHeadersRaw[2] ?? 'دور باسن')) ?: 'ستون ۳',
+        ];
+        $sgSizes = (array)($_POST['sg_size'] ?? []);
+        $sgC1 = (array)($_POST['sg_c1'] ?? []);
+        $sgC2 = (array)($_POST['sg_c2'] ?? []);
+        $sgC3 = (array)($_POST['sg_c3'] ?? []);
+        $sgRows = [];
+        foreach ($sgSizes as $rIdx => $szLabel) {
+            $szLabel = trim((string)$szLabel);
+            $v1 = trim((string)($sgC1[$rIdx] ?? ''));
+            $v2 = trim((string)($sgC2[$rIdx] ?? ''));
+            $v3 = trim((string)($sgC3[$rIdx] ?? ''));
+            if ($szLabel === '' && $v1 === '' && $v2 === '' && $v3 === '') {
+                continue;
+            }
+            $sgRows[] = [
+                'size' => $szLabel !== '' ? $szLabel : '-',
+                'vals' => [$v1, $v2, $v3],
+            ];
+        }
+        $sizeGuideJson = $sgRows
+            ? json_encode(['headers' => $sgHeaders, 'rows' => $sgRows], JSON_UNESCAPED_UNICODE)
+            : null;
         $isNew = !empty($_POST['is_new']) ? 1 : 0;
         $isFeatured = !empty($_POST['is_featured']) ? 1 : 0;
         $isActive = !empty($_POST['is_active']) ? 1 : 0;
@@ -221,6 +252,9 @@ class AdminController
             'colors_json' => json_encode($colorsArr, JSON_UNESCAPED_UNICODE),
             'fabric' => $fabric,
             'description' => $description,
+            'features_text' => $featuresText,
+            'care_text' => $careText,
+            'size_guide_json' => $sizeGuideJson,
             'main_image' => $mainImage,
             'gallery_json' => json_encode($currentGallery, JSON_UNESCAPED_UNICODE),
             'is_new' => $isNew,
