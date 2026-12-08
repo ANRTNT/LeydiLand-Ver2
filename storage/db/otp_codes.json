@@ -1,0 +1,14 @@
+{
+    "auto_inc": 2,
+    "rows": [
+        {
+            "mobile": "09121112233",
+            "code_hash": "$2y$10$FLPPbsW86rv.Niqbzhcl0enerVZ86Z\/3t\/iGHcFzetBTShSRi6Iei",
+            "attempts": 0,
+            "expires_at": "2026-12-08 08:33:26",
+            "used_at": "2026-12-08 08:31:26",
+            "created_at": "2026-12-08 08:31:26",
+            "id": 1
+        }
+    ]
+}

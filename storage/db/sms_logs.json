@@ -1,0 +1,15 @@
+{
+    "auto_inc": 2,
+    "rows": [
+        {
+            "recipient": "09121112233",
+            "purpose": "otp",
+            "message": "لیدیلند (LeydiLand)\nکد تایید ورود شما: 303935\nاعتبار کد: ۲ دقیقه",
+            "provider": "sandbox",
+            "status": "simulated",
+            "provider_response": "Sandbox mode active",
+            "created_at": "2026-12-08 08:31:26",
+            "id": 1
+        }
+    ]
+}

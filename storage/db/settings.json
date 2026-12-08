@@ -1,0 +1,57 @@
+{
+    "auto_inc": 1,
+    "rows": [
+        {
+            "setting_key": "shipping_post_cost",
+            "setting_value": "65000"
+        },
+        {
+            "setting_key": "shipping_tipax_cost",
+            "setting_value": "95000"
+        },
+        {
+            "setting_key": "shipping_intracity_cost",
+            "setting_value": "80000"
+        },
+        {
+            "setting_key": "low_stock_threshold",
+            "setting_value": "3"
+        },
+        {
+            "setting_key": "sms_provider",
+            "setting_value": "sandbox"
+        },
+        {
+            "setting_key": "sms_api_key",
+            "setting_value": ""
+        },
+        {
+            "setting_key": "sms_sender",
+            "setting_value": "2000500666"
+        },
+        {
+            "setting_key": "sms_otp_pattern",
+            "setting_value": ""
+        },
+        {
+            "setting_key": "admin_alert_mobiles",
+            "setting_value": "09120000000"
+        },
+        {
+            "setting_key": "enamad_code",
+            "setting_value": ""
+        },
+        {
+            "setting_key": "store_phone",
+            "setting_value": "۰۲۱-۸۸۰۰۱۲۳۴"
+        },
+        {
+            "setting_key": "store_address",
+            "setting_value": "تهران، جردن، بلوار ناهید شرقی، استودیو لیدیلند"
+        },
+        {
+            "setting_key": "instagram_handle",
+            "setting_value": "@leydiland.sport"
+        }
+    ]
+}

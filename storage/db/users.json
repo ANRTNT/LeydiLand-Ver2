@@ -1,0 +1,28 @@
+{
+    "auto_inc": 3,
+    "rows": [
+        {
+            "mobile": "09120000000",
+            "full_name": "مدیر فروشگاه لیدیلند",
+            "email": "admin@leydiland.ir",
+            "role": "admin",
+            "password_hash": "$2y$10$l\/cB1iVkUdCEw.jXtXxpGuSlU\/IV5KyRbMxTYoXwUDGtiPRddgpIG",
+            "created_at": "2026-12-08 08:17:31",
+            "id": 1,
+            "last_login_at": "2026-12-08 08:31:26"
+        },
+        {
+            "mobile": "09121112233",
+            "full_name": "سارا محمدی",
+            "province": "تهران",
+            "city": "تهران",
+            "address": "خیابان ولیعصر، بالاتر از پارک ساعی، پلاک ۲۴، واحد ۵",
+            "postal_code": "1511943811",
+            "role": "customer",
+            "created_at": "2026-12-08 08:17:31",
+            "id": 2,
+            "last_login_at": "2026-12-08 08:31:26",
+            "wishlist_json": "[]"
+        }
+    ]
+}
